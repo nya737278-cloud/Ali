@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Школьный Портал PRO v3.5 — 7 Класс (Ош)</title>
+    <style>
+        :root {
+            --bg-main: #0f172a;
+            --bg-card: #1e293b;
+            --bg-input: #0f172a;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent: #3b82f6;
+            --accent-hover: #2563eb;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --border: #334155;
+        }
+
+        [data-theme="light"] {
+            --bg-main: #f1f5f9;
+            --bg-card: #ffffff;
+            --bg-input: #f8fafc;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --accent: #2563eb;
+            --accent-hover: #1d4ed8;
+            --border: #cbd5e1;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            transition: background-color 0.2s, color 0.2s;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background-color: var(--bg-card);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo span {
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            color: white;
+            padding: 0.15rem 0.5rem;
+            border-radius: 0.375rem;
+            font-size: 0.85rem;
+        }
+
+        nav {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            padding: 0.5rem 0.9rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+
+        .nav-btn:hover, .nav-btn.active {
+            background-color: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        main {
+            flex: 1;
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 1.5rem;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.25s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.25rem;
+            margin-top: 1rem;
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 0.75rem;
+            padding: 1.25rem;
+        }
+
+        .card h3 {
+            margin-bottom: 0.75rem;
+            font-size: 1.1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .badge {
+            font-size: 0.75rem;
+            padding: 0.2rem 0.5rem;
+            border-radius: 999px;
+            background: rgba(59, 130, 246, 0.15);
+            color: var(--accent);
+        }
+
+        .btn {
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            padding: 0.55rem 1rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: background 0.2s;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-hover);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(148, 163, 184, 0.1);
+        }
+
+        .btn-danger {
+            background-color: var(--danger);
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 0.6rem 0.8rem;
+            border-radius: 0.5rem;
+            border: 1px solid var(--border);
+            background-color: var(--bg-input);
+            color: var(--text-primary);
+            margin-bottom: 0.75rem;
+            font-size: 0.95rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 0.5rem;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 0.65rem;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.92rem;
+        }
+
+        th {
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        /* AI Chat Styles */
+        .chat-container {
+            display: flex;
+            flex-direction: column;
+            height: 65vh;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 0.75rem;
+            overflow: hidden;
+        }
+
+        .chat-header {
+            padding: 0.9rem 1.2rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(59, 130, 246, 0.05);
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .msg {
+            max-width: 80%;
+            padding: 0.75rem 1rem;
+            border-radius: 0.75rem;
+            line-height: 1.45;
+            font-size: 0.95rem;
+            white-space: pre-wrap;
+        }
+
+        .msg.user {
+            align-self: flex-end;
+            background-color: var(--accent);
+            color: white;
+            border-bottom-right-radius: 0.15rem;
+        }
+
+        .msg.ai {
+            align-self: flex-start;
+            background-color: var(--bg-input);
+            border: 1px solid var(--border);
+            border-bottom-left-radius: 0.15rem;
+        }
+
+        .msg.error {
+            align-self: flex-start;
+            background-color: rgba(239, 68, 68, 0.15);
+            border: 1px solid var(--danger);
+            color: #fca5a5;
+        }
+
+        .chat-input-area {
+            padding: 0.75rem;
+            border-top: 1px solid var(--border);
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .chat-input-area input {
+            margin-bottom: 0;
+        }
+
+        /* Timer */
+        .timer-display {
+            font-size: 3rem;
+            font-weight: 800;
+            text-align: center;
+            margin: 1rem 0;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .grade-pill {
+            display: inline-block;
+            padding: 0.15rem 0.5rem;
+            border-radius: 0.35rem;
+            font-weight: 700;
+            margin-right: 0.25rem;
+            cursor: pointer;
+        }
+        .g-5 { background: rgba(16, 185, 129, 0.2); color: #10b981; }
+        .g-4 { background: rgba(59, 130, 246, 0.2); color: #3b82f6; }
+        .g-3 { background: rgba(245, 158, 11, 0.2); color: #f59e0b; }
+        .g-2 { background: rgba(239, 68, 68, 0.2); color: #ef4444; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">🎓 Школьный Портал <span>v3.5</span></div>
+    <nav>
+        <button class="nav-btn active" onclick="showSection('subjects', this)">📚 Предметы и Учебники</button>
+        <button class="nav-btn" onclick="showSection('schedule', this)">📅 Расписание и Дневник</button>
+        <button class="nav-btn" onclick="showSection('grades', this)">📊 Журнал оценок</button>
+        <button class="nav-btn" onclick="showSection('ai', this)">🤖 ИИ-Помощник</button>
+        <button class="nav-btn" onclick="showSection('timer', this)">⏱️ Таймер</button>
+    </nav>
+    <div class="header-actions">
+        <button class="nav-btn" onclick="toggleTheme()" title="Сменить тему">🌓 Тема</button>
+        <button class="nav-btn" onclick="showSection('settings', this)">⚙️ API</button>
+    </div>
+</header>
+
+<main>
+    <!-- ПРЕДМЕТЫ И УЧЕБНИКИ -->
+    <section id="subjects" class="section active">
+        <h2>Программа 7 класса и углублённые курсы</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>🇰🇬 История Кыргызстана <span class="badge">7 класс</span></h3>
+                <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 0.75rem;">
+                    Эпос «Манас», истоки кыргызской государственности, культура и кочевая цивилизация.
+                </p>
+                <button class="btn" onclick="openTopicModal('История Кыргызстана', 'Ключевые темы: 1. Древние кыргызы и Енисейский каганат. 2. Эпос «Манас» — энциклопедия жизни народа. 3. Развитие государственности на Тянь-Шане.')">Открыть конспект</button>
+            </div>
+
+            <div class="card">
+                <h3>🧪 Химия <span class="badge">8 класс (углублённо)</span></h3>
+                <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 0.75rem;">
+                    Таблица Менделеева, валентность, химические уравнения, оксиды, кислоты и соли.
+                </p>
+                <button class="btn" onclick="openTopicModal('Химия (8 класс)', 'Основные понятия: Атом, молекула, молярная масса (M), закон сохранения массы веществ. Формула количества вещества: n = m / M.')">Открыть конспект</button>
+            </div>
+
+            <div class="card">
+                <h3>🇬🇧 Английский язык <span class="badge">7 класс + Лицей</span></h3>
+                <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 0.75rem;">
+                    Грамматика (Present Perfect, Past Simple, Conditionals), лексика и подготовка к тестам.
+                </p>
+                <button class="btn" onclick="openTopicModal('English Grammar & Vocabulary', 'Present Perfect: have/has + V3. Используется для действия, завершившегося к настоящему моменту. Пример: I have already solved the cube.')">Открыть конспект</button>
+            </div>
+
+            <div class="card">
+                <h3>📐 Алгебра и Геометрия <span class="badge">7 класс</span></h3>
+                <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 0.75rem;">
+                    Формулы сокращённого умножения, линейные функции, признаки равенства треугольников.
+                </p>
+                <button class="btn" onclick="openTopicModal('Алгебра и Геометрия', '(a + b)² = a² + 2ab + b²; (a - b)² = a² - 2ab + b²; a² - b² = (a - b)(a + b). Сумма углов треугольника равна 180°.')">Открыть конспект</button>
+            </div>
+
+            <div class="card">
+                <h3>⚛️ Физика <span class="badge">7 класс</span></h3>
+                <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 0.75rem;">
+                    Механическое движение, плотность вещества, сила тяжести, давление и закон Архимеда.
+                </p>
+                <button class="btn" onclick="openTopicModal('Физика (7 класс)', 'Скорость: v = S / t. Плотность: ρ = m / V. Сила тяжести: F = m · g (g ≈ 9.8 Н/кг). Давление: p = F / S.')">Открыть конспект</button>
+            </div>
+
+            <div class="card">
+                <h3>📖 Цифровые библиотеки КР <span class="badge">Учебники</span></h3>
+                <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 0.75rem;">
+                    Быстрый переход к официальным электронным учебникам Кыргызстана (7:45 – 16:30).
+                </p>
+                <div style="display: flex; gap: 0.5rem;">
+                    <a href="https://kitep.edu.gov.kg" target="_blank" class="btn" style="text-decoration: none;">Kitep.edu.gov.kg</a>
+                    <a href="https://bizdin.kg" target="_blank" class="btn btn-secondary" style="text-decoration: none;">Bizdin.kg</a>
+                </div>
+            </div>
+        </div>
+
+        <div id="topicModal" class="card" style="display: none; margin-top: 1.5rem; border-color: var(--accent);">
+            <h3 id="modalTitle"></h3>
+            <p id="modalBody" style="margin-bottom: 1rem; line-height: 1.6;"></p>
+            <button class="btn btn-secondary" onclick="document.getElementById('topicModal').style.display='none'">Закрыть</button>
+        </div>
+    </section>
+
+    <!-- РАСПИСАНИЕ И ДНЕВНИК -->
+    <section id="schedule" class="section">
+        <div class="grid">
+            <div class="card">
+                <h3>📅 Расписание уроков (07:45 – 16:30)</h3>
+                <select id="daySelect" onchange="renderSchedule()">
+                    <option value="Понедельник">Понедельник</option>
+                    <option value="Вторник">Вторник</option>
+                    <option value="Среда">Среда</option>
+                    <option value="Четверг">Четверг</option>
+                    <option value="Пятница">Пятница</option>
+                </select>
+                <ul id="scheduleList" style="list-style: none; line-height: 2;"></ul>
+            </div>
+
+            <div class="card">
+                <h3>📝 Дневник домашних заданий</h3>
+                <input type="text" id="hwSubject" placeholder="Предмет (например, Химия 8 кл.)">
+                <input type="text" id="hwTask" placeholder="Задание (например, §12, упр. 4)">
+                <button class="btn" onclick="addHomework()">Добавить ДЗ</button>
+                <ul id="hwList" style="list-style: none; margin-top: 1rem;"></ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- ЖУРНАЛ ОЦЕНОК -->
+    <section id="grades" class="section">
+        <div class="card">
+            <h3>📊 Журнал оценок и средний балл</h3>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem;">
+                <select id="gradeSubject" style="max-width: 240px; margin-bottom: 0;">
+                    <option value="Алгебра">Алгебра</option>
+                    <option value="Геометрия">Геометрия</option>
+                    <option value="Химия (8 кл.)">Химия (8 кл.)</option>
+                    <option value="История Кыргызстана">История Кыргызстана</option>
+                    <option value="Английский язык">Английский язык</option>
+                    <option value="Физика">Физика</option>
+                </select>
+                <select id="gradeValue" style="max-width: 120px; margin-bottom: 0;">
+                    <option value="5">5 (Отл)</option>
+                    <option value="4">4 (Хор)</option>
+                    <option value="3">3 (Удовл)</option>
+                    <option value="2">2 (Неуд)</option>
+                </select>
+                <button class="btn" onclick="addGrade()">Поставить оценку</button>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Предмет</th>
+                        <th>Оценки (нажми чтобы удалить)</th>
+                        <th>Средний балл</th>
+                    </tr>
+                </thead>
+                <tbody id="gradesTableBody"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- ИИ ПОМОЩНИК -->
+    <section id="ai" class="section">
+        <div class="chat-container">
+            <div class="chat-header">
+                <div>
+                    <strong>🤖 ИИ-Репетитор v3.5 (Gemini 3.5 Flash-Lite)</strong>
+                    <div id="aiModeBadge" style="font-size: 0.8rem; color: var(--text-secondary);">Режим: проверка ключа...</div>
+                </div>
+                <button class="btn btn-secondary" onclick="clearChat()">Очистить чат</button>
+            </div>
+            <div class="chat-messages" id="chatMessages">
+                <div class="msg ai">Привет! Это обновлённая версия 3.5 Школьного Портала с моделью <code>gemini-3.5-flash-lite</code> и резервным переключением. Задавай любой вопрос по учёбе!</div>
+            </div>
+            <div class="chat-input-area">
+                <input type="text" id="chatInput" placeholder="Напиши вопрос или пример (например: 25 * 14 + 10)..." onkeypress="if(event.key==='Enter') sendMessage()">
+                <button class="btn" onclick="sendMessage()">Отправить</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ТАЙМЕР -->
+    <section id="timer" class="section">
+        <div class="card" style="max-width: 500px; margin: 0 auto; text-align: center;">
+            <h3>⏱️ Таймер Фокуса (Pomodoro)</h3>
+            <p style="color: var(--text-secondary);">25 минут учёбы / 5 минут перерыва</p>
+            <div class="timer-display" id="timerDisplay">25:00</div>
+            <div style="display: flex; gap: 0.5rem; justify-content: center;">
+                <button class="btn" onclick="startTimer()">Старт</button>
+                <button class="btn btn-secondary" onclick="pauseTimer()">Пауза</button>
+                <button class="btn btn-secondary" onclick="resetTimer(25)">25 мин</button>
+                <button class="btn btn-secondary" onclick="resetTimer(5)">5 мин</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- НАСТРОЙКИ API -->
+    <section id="settings" class="section">
+        <div class="card" style="max-width: 650px; margin: 0 auto;">
+            <h3>⚙️ Настройки подключения ИИ (v3.5)</h3>
+            <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1rem;">
+                Ключи сохраняются локально в твоём браузере (localStorage). По умолчанию настроена модель <code>gemini-3.5-flash-lite</code>.
+            </p>
+
+            <label>Провайдер ИИ:</label>
+            <select id="apiProvider" onchange="updateProviderFields()">
+                <option value="gemini">Google Gemini API (AI Studio)</option>
+                <option value="openai">OpenAI-совместимый API / AQ-токен</option>
+                <option value="local">Автономный локальный режим (без интернета)</option>
+            </select>
+
+            <div id="geminiFields">
+                <label>Gemini API Key (AIzaSy...):</label>
+                <input type="password" id="geminiKey" placeholder="Вставь ключ из Google AI Studio">
+                <label>Основная модель Gemini (3.5):</label>
+                <input type="text" id="geminiModel" value="gemini-3.5-flash-lite">
+                <label>Резервная модель (если основная перегружена):</label>
+                <input type="text" id="geminiFallbackModel" value="gemini-2.5-flash">
+            </div>
+
+            <div id="openaiFields" style="display: none;">
+                <label>Base URL (Endpoint):</label>
+                <input type="text" id="openaiUrl" placeholder="https://api.openai.com/v1/chat/completions">
+                <label>API Ключ / AQ-токен:</label>
+                <input type="password" id="openaiKey" placeholder="sk-... или AQ...">
+                <label>Название модели:</label>
+                <input type="text" id="openaiModel" value="gpt-4o-mini">
+            </div>
+
+            <button class="btn" onclick="saveSettings()">Сохранить настройки</button>
+            <button class="btn btn-secondary" style="margin-left: 0.4rem;" onclick="resetTo35Defaults()">Сбросить на 3.5</button>
+            <span id="saveStatus" style="margin-left: 0.75rem; color: var(--success); font-size: 0.9rem;"></span>
+        </div>
+    </section>
+</main>
+
+<script>
+    const DEFAULT_35_MODEL = 'gemini-3.5-flash-lite';
+    const DEFAULT_35_FALLBACK = 'gemini-2.5-flash';
+
+    function showSection(id, btn) {
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        if (btn) {
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        }
+    }
+
+    function toggleTheme() {
+        const current = document.body.getAttribute('data-theme');
+        const next = current === 'light' ? 'dark' : 'light';
+        document.body.setAttribute('data-theme', next);
+        localStorage.setItem('portal_theme', next);
+    }
+    if (localStorage.getItem('portal_theme') === 'light') {
+        document.body.setAttribute('data-theme', 'light');
+    }
+
+    function openTopicModal(title, body) {
+        document.getElementById('modalTitle').innerText = title;
+        document.getElementById('modalBody').innerText = body;
+        document.getElementById('topicModal').style.display = 'block';
+    }
+
+    const defaultSchedule = {
+        'Понедельник': ['07:45 — Алгебра', '08:40 — История Кыргызстана', '09:35 — Английский язык', '10:30 — Физика', '11:25 — Русский язык'],
+        'Вторник': ['07:45 — Геометрия', '08:40 — Химия (8 кл.)', '09:35 — Кыргызский язык', '10:30 — Биология', '11:25 — Информатика'],
+        'Среда': ['07:45 — Алгебра', '08:40 — Английский язык', '09:35 — География', '10:30 — Литература', '11:25 — Физкультура'],
+        'Четверг': ['07:45 — Физика', '08:40 — История Кыргызстана', '09:35 — Геометрия', '10:30 — Химия (8 кл.)', '11:25 — Английский язык'],
+        'Пятница': ['07:45 — Алгебра', '08:40 — Биология', '09:35 — Кыргызская литература', '10:30 — Информатика', '11:25 — Классный час']
+    };
+
+    function renderSchedule() {
+        const day = document.getElementById('daySelect').value;
+        const list = document.getElementById('scheduleList');
+        list.innerHTML = defaultSchedule[day].map(item => `<li>• ${item}</li>`).join('');
+    }
+    renderSchedule();
+
+    let homeworks = JSON.parse(localStorage.getItem('portal_hw') || '[]');
+    function renderHomework() {
+        const list = document.getElementById('hwList');
+        list.innerHTML = homeworks.map((hw, idx) => `
+            <li style="display:flex; justify-content:space-between; align-items:center; padding: 0.5rem 0; border-bottom: 1px solid var(--border);">
+                <span style="${hw.done ? 'text-decoration: line-through; opacity: 0.6;' : ''}">
+                    <strong>${hw.subject}:</strong> ${hw.task}
+                </span>
+                <div>
+                    <button class="btn btn-secondary" style="padding: 0.25rem 0.5rem;" onclick="toggleHw(${idx})">✓</button>
+                    <button class="btn btn-danger" style="padding: 0.25rem 0.5rem;" onclick="deleteHw(${idx})">✕</button>
+                </div>
+            </li>
+        `).join('');
+    }
+    function addHomework() {
+        const subject = document.getElementById('hwSubject').value.trim();
+        const task = document.getElementById('hwTask').value.trim();
+        if (!subject || !task) return;
+        homeworks.push({ subject, task, done: false });
+        localStorage.setItem('portal_hw', JSON.stringify(homeworks));
+        document.getElementById('hwSubject').value = '';
+        document.getElementById('hwTask').value = '';
+        renderHomework();
+    }
+    function toggleHw(idx) {
+        homeworks[idx].done = !homeworks[idx].done;
+        localStorage.setItem('portal_hw', JSON.stringify(homeworks));
+        renderHomework();
+    }
+    function deleteHw(idx) {
+        homeworks.splice(idx, 1);
+        localStorage.setItem('portal_hw', JSON.stringify(homeworks));
+        renderHomework();
+    }
+    renderHomework();
+
+    let grades = JSON.parse(localStorage.getItem('portal_grades') || '{"Алгебра":[5,5,4],"Химия (8 кл.)":[5,5],"История Кыргызстана":[5,4,5],"Английский язык":[5,5,5]}');
+    function renderGrades() {
+        const tbody = document.getElementById('gradesTableBody');
+        tbody.innerHTML = Object.entries(grades).map(([subj, list]) => {
+            const avg = list.length ? (list.reduce((a, b) => a + b, 0) / list.length).toFixed(2) : '—';
+            const pills = list.map((g, i) => `<span class="grade-pill g-${g}" onclick="removeGrade('${subj}', ${i})" title="Нажми для удаления">${g}</span>`).join('');
+            return `<tr><td><strong>${subj}</strong></td><td>${pills || 'Нет оценок'}</td><td><strong>${avg}</strong></td></tr>`;
+        }).join('');
+    }
+    function addGrade() {
+        const subj = document.getElementById('gradeSubject').value;
+        const val = parseInt(document.getElementById('gradeValue').value, 10);
+        if (!grades[subj]) grades[subj] = [];
+        grades[subj].push(val);
+        localStorage.setItem('portal_grades', JSON.stringify(grades));
+        renderGrades();
+    }
+    function removeGrade(subj, idx) {
+        grades[subj].splice(idx, 1);
+        localStorage.setItem('portal_grades', JSON.stringify(grades));
+        renderGrades();
+    }
+    renderGrades();
+
+    function updateProviderFields() {
+        const provider = document.getElementById('apiProvider').value;
+        document.getElementById('geminiFields').style.display = provider === 'gemini' ? 'block' : 'none';
+        document.getElementById('openaiFields').style.display = provider === 'openai' ? 'block' : 'none';
+    }
+
+    function normalizeModelName(name) {
+        if (!name) return DEFAULT_35_MODEL;
+        const clean = name.trim().replace(/^models\//i, '');
+        if (clean === 'gemini-2.5-flash-lite') return DEFAULT_35_MODEL;
+        return clean;
+    }
+
+    function loadSettings() {
+        const provider = localStorage.getItem('ai_provider') || 'gemini';
+        const savedModel = localStorage.getItem('ai_gemini_model');
+        const normalizedModel = normalizeModelName(savedModel || DEFAULT_35_MODEL);
+        if (savedModel !== normalizedModel) {
+            localStorage.setItem('ai_gemini_model', normalizedModel);
+        }
+
+        document.getElementById('apiProvider').value = provider;
+        document.getElementById('geminiKey').value = localStorage.getItem('ai_gemini_key') || '';
+        document.getElementById('geminiModel').value = normalizedModel;
+        document.getElementById('geminiFallbackModel').value = localStorage.getItem('ai_gemini_fallback') || DEFAULT_35_FALLBACK;
+        document.getElementById('openaiUrl').value = localStorage.getItem('ai_openai_url') || 'https://api.openai.com/v1/chat/completions';
+        document.getElementById('openaiKey').value = localStorage.getItem('ai_openai_key') || '';
+        document.getElementById('openaiModel').value = localStorage.getItem('ai_openai_model') || 'gpt-4o-mini';
+        updateProviderFields();
+        updateAiBadge();
+    }
+
+    function resetTo35Defaults() {
+        document.getElementById('apiProvider').value = 'gemini';
+        document.getElementById('geminiModel').value = DEFAULT_35_MODEL;
+        document.getElementById('geminiFallbackModel').value = DEFAULT_35_FALLBACK;
+        updateProviderFields();
+        saveSettings();
+    }
+
+    function saveSettings() {
+        const cleanModel = normalizeModelName(document.getElementById('geminiModel').value);
+        const cleanFallback = (document.getElementById('geminiFallbackModel').value || DEFAULT_35_FALLBACK).trim().replace(/^models\//i, '');
+
+        localStorage.setItem('ai_provider', document.getElementById('apiProvider').value);
+        localStorage.setItem('ai_gemini_key', document.getElementById('geminiKey').value.trim());
+        localStorage.setItem('ai_gemini_model', cleanModel);
+        localStorage.setItem('ai_gemini_fallback', cleanFallback);
+        localStorage.setItem('ai_openai_url', document.getElementById('openaiUrl').value.trim());
+        localStorage.setItem('ai_openai_key', document.getElementById('openaiKey').value.trim());
+        localStorage.setItem('ai_openai_model', document.getElementById('openaiModel').value.trim() || 'gpt-4o-mini');
+
+        document.getElementById('geminiModel').value = cleanModel;
+        document.getElementById('geminiFallbackModel').value = cleanFallback;
+
+        updateAiBadge();
+        const status = document.getElementById('saveStatus');
+        status.innerText = '✓ Сохранено!';
+        setTimeout(() => status.innerText = '', 2500);
+    }
+
+    function updateAiBadge() {
+        const provider = localStorage.getItem('ai_provider') || 'gemini';
+        const badge = document.getElementById('aiModeBadge');
+        const activeModel = normalizeModelName(localStorage.getItem('ai_gemini_model') || DEFAULT_35_MODEL);
+        if (provider === 'gemini') {
+            const hasKey = !!localStorage.getItem('ai_gemini_key');
+            badge.innerText = hasKey
+                ? `Режим: Gemini API (${activeModel})`
+                : `Режим: Gemini API (${activeModel}, нет ключа — локальный помощник)`;
+        } else if (provider === 'openai') {
+            const hasKey = !!localStorage.getItem('ai_openai_key');
+            badge.innerText = hasKey ? 'Режим: OpenAI / AQ (подключено)' : 'Режим: OpenAI / AQ (нет ключа — локальный помощник)';
+        } else {
+            badge.innerText = 'Режим: Локальный калькулятор и справочник';
+        }
+    }
+    loadSettings();
+
+    function appendMessage(text, type) {
+        const container = document.getElementById('chatMessages');
+        const div = document.createElement('div');
+        div.className = 'msg ' + type;
+        div.innerText = text;
+        container.appendChild(div);
+        container.scrollTop = container.scrollHeight;
+        return div;
+    }
+
+    function clearChat() {
+        document.getElementById('chatMessages').innerHTML = '<div class="msg ai">Чат очищен. Чем помочь по учёбе?</div>';
+    }
+
+    function sleep(ms) {
+        return new Promise(resolve => setTimeout(resolve, ms));
+    }
+
+    function isOverloadError(msg) {
+        const m = (msg || '').toLowerCase();
+        return m.includes('high demand') || m.includes('overloaded') || m.includes('503') || m.includes('429') || m.includes('unavailable') || m.includes('quota');
+    }
+
+    function localAssistantResponse(query) {
+        const q = query.toLowerCase().trim();
+        const mathCandidate = q.replace(/[^0-9+\-*/().^%\s]/g, '').trim();
+        if (mathCandidate && /[0-9]/.test(mathCandidate) && /[+\-*/^%]/.test(mathCandidate)) {
+            try {
+                const expr = mathCandidate.replace(/\^/g, '**');
+                const res = Function('"use strict"; return (' + expr + ')')();
+                if (typeof res === 'number' && !isNaN(res)) {
+                    return `🧮 Результат вычисления (${mathCandidate}):
+Ответ: ${res}`;
+                }
+            } catch (e) {}
+        }
+        if (q.includes('манас')) {
+            return '📜 Эпос «Манас» — величайший памятник устного народного творчества кыргызов («Манас», «Семетей», «Сейтек»).';
+        }
+        if (q.includes('валентн') || q.includes('хими')) {
+            return '🧪 В химии (8 класс): Валентность — способность атома присоединять определённое число других атомов (H = I, O = II).';
+        }
+        return 'Локальный режим: могу посчитать примеры или дать базовую справку. Для полных ответов укажи ключ Gemini или AQ-токен в разделе «⚙️ API».';
+    }
+
+    async function callGeminiModel(model, key, systemPrompt, text) {
+        const cleanModel = normalizeModelName(model);
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(cleanModel)}:generateContent?key=${encodeURIComponent(key)}`;
+        const resp = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                systemInstruction: { parts: [{ text: systemPrompt }] },
+                contents: [{ role: 'user', parts: [{ text }] }]
+            })
+        });
+        const data = await resp.json();
+        if (!resp.ok) {
+            throw new Error(data.error?.message || `HTTP ${resp.status}`);
+        }
+        return data.candidates?.[0]?.content?.parts?.[0]?.text || 'Пустой ответ от модели.';
+    }
+
+    async function sendMessage() {
+        const input = document.getElementById('chatInput');
+        const text = input.value.trim();
+        if (!text) return;
+
+        appendMessage(text, 'user');
+        input.value = '';
+
+        const provider = localStorage.getItem('ai_provider') || 'gemini';
+        const geminiKey = localStorage.getItem('ai_gemini_key');
+        const openaiKey = localStorage.getItem('ai_openai_key');
+
+        if (provider === 'local' || (provider === 'gemini' && !geminiKey) || (provider === 'openai' && !openaiKey)) {
+            setTimeout(() => appendMessage(localAssistantResponse(text), 'ai'), 250);
+            return;
+        }
+
+        const loadingMsg = appendMessage('Думаю...', 'ai');
+        const systemPrompt = 'Ты — дружелюбный школьный ИИ-репетитор для ученика 7 класса из Кыргызстана (г. Ош). Объясняй темы ясно, по шагам и на русском языке.';
+
+        try {
+            if (provider === 'gemini') {
+                const primaryModel = normalizeModelName(localStorage.getItem('ai_gemini_model') || DEFAULT_35_MODEL);
+                const fallbackModel = normalizeModelName(localStorage.getItem('ai_gemini_fallback') || DEFAULT_35_FALLBACK);
+                const modelsToTry = [primaryModel];
+                if (fallbackModel && fallbackModel !== primaryModel) {
+                    modelsToTry.push(fallbackModel);
+                }
+
+                let lastError = null;
+                for (let mIdx = 0; mIdx < modelsToTry.length; mIdx++) {
+                    const currentModel = modelsToTry[mIdx];
+                    for (let attempt = 1; attempt <= 2; attempt++) {
+                        try {
+                            if (attempt > 1 || mIdx > 0) {
+                                loadingMsg.innerText = `Повторяю запрос через ${currentModel}...`;
+                            }
+                            const reply = await callGeminiModel(currentModel, geminiKey, systemPrompt, text);
+                            loadingMsg.innerText = reply;
+                            return;
+                        } catch (err) {
+                            lastError = err;
+                            if (isOverloadError(err.message) && (attempt < 2 || mIdx < modelsToTry.length - 1)) {
+                                await sleep(1500);
+                                continue;
+                            }
+                            break;
+                        }
+                    }
+                }
+                throw lastError || new Error('Неизвестная ошибка Gemini API');
+            } else if (provider === 'openai') {
+                const url = localStorage.getItem('ai_openai_url') || 'https://api.openai.com/v1/chat/completions';
+                const model = localStorage.getItem('ai_openai_model') || 'gpt-4o-mini';
+
+                for (let attempt = 1; attempt <= 2; attempt++) {
+                    try {
+                        if (attempt > 1) {
+                            loadingMsg.innerText = 'Сервер перегружен, повторяю запрос...';
+                        }
+                        const resp = await fetch(url, {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'Authorization': `Bearer ${openaiKey}`
+                            },
+                            body: JSON.stringify({
+                                model: model,
+                                messages: [
+                                    { role: 'system', content: systemPrompt },
+                                    { role: 'user', content: text }
+                                ]
+                            })
+                        });
+                        const data = await resp.json();
+                        if (!resp.ok) {
+                            throw new Error(data.error?.message || `HTTP ${resp.status}`);
+                        }
+                        const reply = data.choices?.[0]?.message?.content || 'Пустой ответ от сервера.';
+                        loadingMsg.innerText = reply;
+                        return;
+                    } catch (err) {
+                        if (isOverloadError(err.message) && attempt < 2) {
+                            await sleep(1500);
+                            continue;
+                        }
+                        throw err;
+                    }
+                }
+            }
+        } catch (err) {
+            loadingMsg.className = 'msg error';
+            loadingMsg.innerText = `⚠️ Ошибка API: ${err.message}
+
+Проверь ключ, модель (например, gemini-3.5-flash-lite) или подключение к сети в разделе «⚙️ API».`;
+        }
+    }
+
+    let timerSeconds = 25 * 60;
+    let timerInterval = null;
+
+    function updateTimerDisplay() {
+        const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+        const s = String(timerSeconds % 60).padStart(2, '0');
+        document.getElementById('timerDisplay').innerText = `${m}:${s}`;
+    }
+
+    function startTimer() {
+        if (timerInterval) return;
+        timerInterval = setInterval(() => {
+            if (timerSeconds > 0) {
+                timerSeconds--;
+                updateTimerDisplay();
+            } else {
+                clearInterval(timerInterval);
+                timerInterval = null;
+                alert('Время вышло! Отличная работа!');
+            }
+        }, 1000);
+    }
+
+    function pauseTimer() {
+        clearInterval(timerInterval);
+        timerInterval = null;
+    }
+
+    function resetTimer(mins) {
+        pauseTimer();
+        timerSeconds = mins * 60;
+        updateTimerDisplay();
+    }
+</script>
+
+</body>
+</html>
